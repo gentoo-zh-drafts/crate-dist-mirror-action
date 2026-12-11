@@ -75,6 +75,7 @@ runs:
                   run-cargo-update: ${{ inputs.run-cargo-update }}
         "
         while read tag; do
+          [[ ${tag#refs/tags/} == ${{ inputs.tag-filter }} ]] || continue
           git fetch upstream "${tag}" || exit 1
           tag_name=${tag#refs/tags/}
           if [[ ${tag_name} == ${{ inputs.tag-filter }} ]]; then
